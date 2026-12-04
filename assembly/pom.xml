@@ -126,14 +126,18 @@
 
 								<feature>scr</feature>
 
+								<!-- Needed at boot (featuresBoot) or pulled in conditionally (cxf-commands, because
+								     shell + cxf-core are both installed). Without them the offline resolver
+								     cannot find their bundles and provisioning hangs silently. -->
+								<feature>wrap</feature>
+								<feature>cdi</feature>
+								<feature>spifly</feature>
+								<feature>cxf-commands</feature>
+
                 <feature>jaxb</feature>
                 <feature>jakarta.annotation</feature>
-                <feature>jaxrs</feature>
-                <feature>jackson</feature>
-                <feature>jackson-jaxrs</feature>
-
-                <feature>aries-jax-rs-whiteboard</feature>
-                <feature>aries-jax-rs-whiteboard-jackson</feature>
+                <!-- REST: Jersey + Jakarta REST + Pax Web http (cytoscape-rest is pulled in by cytoscape-karaf) -->
+                <feature>http-whiteboard</feature>
 
 							</features>
 							<includeMvnBasedDescriptors>true</includeMvnBasedDescriptors>
@@ -504,7 +508,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>psi-mi</artifactId>
-									<version>3.4.0</version>
+									<version>3.5.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -522,7 +526,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>webservice-psicquic-client</artifactId>
-									<version>3.6.0</version>
+									<version>3.7.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<!--artifactItem>
@@ -582,7 +586,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>file-transfer</artifactId>
-									<version>1.3</version>
+									<version>1.4</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -696,8 +700,8 @@
 									<value>-Dkaraf.startRemoteShell=false</value>
 								</replacement>
 								<replacement>
-									<token>--patch-module java.xml="${dollar}{KARAF_HOME}/lib/endorsed/org.apache.karaf.specs.java.xml-${karaf.version}.jar" \</token>
-									<value>--patch-module java.xml="${dollar}{KARAF_HOME}/lib/endorsed/org.apache.karaf.specs.java.xml-${karaf.version}.jar" \
+									<token>--enable-native-access=ALL-UNNAMED \</token>
+									<value>--enable-native-access=ALL-UNNAMED \
                   -p "${dollar}{KARAF_HOME}/lib/openjfx/${dollar}{JAVAFX_DIR}" \
                     --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web \
 									</value>
@@ -750,8 +754,8 @@
 									<value />
 								</replacement>
 								<replacement>
-									<token>--patch-module java.xml="%KARAF_HOME%\lib\endorsed\org.apache.karaf.specs.java.xml-${karaf.version}.jar" ^</token>
-									<value>--patch-module java.xml="%KARAF_HOME%\lib\endorsed\org.apache.karaf.specs.java.xml-${karaf.version}.jar" ^
+									<token>--enable-native-access=ALL-UNNAMED ^</token>
+									<value>--enable-native-access=ALL-UNNAMED ^
                 -p "%KARAF_HOME%/lib/openjfx/win/" ^
                 --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web ^
 									</value>
@@ -832,11 +836,11 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/etc/startup.properties
 								</include>
 							</includes>
-							<regex>false</regex>
+							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>mvn\:org.fusesource.jansi/jansi/2.4.2 = 8</token>
+									<token>mvn\\:org[.]fusesource[.]jansi/jansi/[0-9.]+ = 8</token>
 									<value />
 								</replacement>
 							</replacements>
@@ -853,11 +857,11 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/features/standard/${karaf.version}/standard-${karaf.version}-features.xml
 								</include>
 							</includes>
-							<regex>false</regex>
+							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>&lt;bundle dependency="true" start-level="30"&gt;mvn:org.fusesource.jansi/jansi/2.4.2&lt;/bundle&gt;</token>
+									<token>&lt;bundle dependency="true" start-level="30"&gt;mvn:org[.]fusesource[.]jansi/jansi/[0-9.]+&lt;/bundle&gt;</token>
 									<value />
 								</replacement>
 							</replacements>
@@ -874,11 +878,11 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/features/framework/${karaf.version}/framework-${karaf.version}-features.xml
 								</include>
 							</includes>
-							<regex>false</regex>
+							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>&lt;bundle start-level="8"&gt;mvn:org.fusesource.jansi/jansi/2.4.2&lt;/bundle&gt;</token>
+									<token>&lt;bundle start-level="8"&gt;mvn:org[.]fusesource[.]jansi/jansi/[0-9.]+&lt;/bundle&gt;</token>
 									<value />
 								</replacement>
 							</replacements>
