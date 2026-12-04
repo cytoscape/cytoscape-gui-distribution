@@ -591,6 +591,12 @@
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
+									<artifactId>whiteboard-rest</artifactId>
+									<version>3.13.3</version>
+									<type>jar</type>
+								</artifactItem>
+								<artifactItem>
+									<groupId>org.cytoscape</groupId>
 									<artifactId>LargestSubnetwork</artifactId>
 									<version>1.3</version>
 									<type>jar</type>
