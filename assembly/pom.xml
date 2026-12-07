@@ -17,7 +17,7 @@
 
 	<properties>
 		<maven.resources.escapeString>\</maven.resources.escapeString>
-		<javafx.version>21.0.5</javafx.version>
+		<javafx.version>25.0.5</javafx.version>
 		<dollar>$</dollar>
 	</properties>
 
@@ -247,6 +247,15 @@
 									<classifier>mac</classifier>
 									<outputDirectory>target/dependencies/openjfx/mac</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>mac</classifier>
+									<outputDirectory>target/dependencies/openjfx/mac</outputDirectory>
+								</artifactItem>
 
 								<!-- JavaFX Mac aarch64 -->
 								<artifactItem>
@@ -302,6 +311,15 @@
     								<artifactId>javafx-web</artifactId>
     								<version>${javafx.version}</version>
     								<type>jar</type>
+									<classifier>mac-aarch64</classifier>
+									<outputDirectory>target/dependencies/openjfx/mac_aarch64</outputDirectory>
+								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
 									<classifier>mac-aarch64</classifier>
 									<outputDirectory>target/dependencies/openjfx/mac_aarch64</outputDirectory>
 								</artifactItem>
@@ -363,6 +381,15 @@
 									<classifier>linux</classifier>
 									<outputDirectory>target/dependencies/openjfx/linux</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>linux</classifier>
+									<outputDirectory>target/dependencies/openjfx/linux</outputDirectory>
+								</artifactItem>
 
 								<!-- JavaFX Windows -->
 								<artifactItem>
@@ -421,6 +448,15 @@
 									<classifier>win</classifier>
 									<outputDirectory>target/dependencies/openjfx/win</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>win</classifier>
+									<outputDirectory>target/dependencies/openjfx/win</outputDirectory>
+								</artifactItem>
 							</artifactItems>
 						</configuration>
 					</execution>
@@ -472,7 +508,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>aMatReader</artifactId>
-									<version>1.2.0</version>
+									<version>1.3.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -550,19 +586,19 @@
 								<artifactItem>
 									<groupId>org.cytoscape.diffusion</groupId>
 									<artifactId>diffusion</artifactId>
-									<version>1.6.4</version>
+									<version>1.7.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape.copycatLayout</groupId>
 									<artifactId>copycatLayout</artifactId>
-									<version>1.3.1</version>
+									<version>1.4.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>edu.ucsf.rbvi</groupId>
 									<artifactId>cyBrowser</artifactId>
-									<version>1.3.14</version>
+									<version>1.3.15</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -580,7 +616,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cy-ndex-2</artifactId>
-									<version>3.7.0</version>
+									<version>3.8.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -591,8 +627,8 @@
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
-									<artifactId>whiteboard-rest</artifactId>
-									<version>3.13.3</version>
+									<artifactId>cy-rest</artifactId>
+									<version>4.0.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -707,7 +743,7 @@
 								</replacement>
 								<replacement>
 									<token>--enable-native-access=ALL-UNNAMED \</token>
-									<value>--enable-native-access=ALL-UNNAMED \
+									<value>--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web \
                   -p "${dollar}{KARAF_HOME}/lib/openjfx/${dollar}{JAVAFX_DIR}" \
                     --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web \
 									</value>
@@ -761,7 +797,7 @@
 								</replacement>
 								<replacement>
 									<token>--enable-native-access=ALL-UNNAMED ^</token>
-									<value>--enable-native-access=ALL-UNNAMED ^
+									<value>--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web ^
                 -p "%KARAF_HOME%/lib/openjfx/win/" ^
                 --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web ^
 									</value>

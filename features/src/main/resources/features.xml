@@ -41,7 +41,7 @@
 
       <!-- The Aries JAX-RS whiteboard 2.0.2 and CXF 3.6.x are javax.* based, but Karaf 4.5.0's Pax Web 11 provides only
            jakarta.servlet 6.1 and no Jakarta-based Aries release exists. REST is therefore served by the Jersey 3.1
-           servlet that whiteboardREST publishes on the HTTP whiteboard; this feature provides Jersey and its
+           servlet that CyREST publishes on the HTTP whiteboard; this feature provides Jersey and its
            dependencies. -->
       <feature>http-whiteboard</feature>
       <feature>cytoscape-rest</feature>
@@ -52,7 +52,7 @@
 
   </feature>
 
-  <!-- Jakarta REST (JAX-RS) API, Jersey 3.1 server runtime and the Jackson JSON provider, used by whiteboardREST. -->
+  <!-- Jakarta REST (JAX-RS) API, Jersey 3.1 server runtime and the Jackson JSON provider, used by CyREST. -->
   <feature name="cytoscape-rest" description="Jakarta REST API and Jersey 3.1 runtime" version="${project.version}">
     <feature>http-whiteboard</feature>
     <bundle>mvn:jakarta.annotation/jakarta.annotation-api/2.1.1</bundle>
