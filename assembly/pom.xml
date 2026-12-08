@@ -17,16 +17,8 @@
 
 	<properties>
 		<maven.resources.escapeString>\</maven.resources.escapeString>
-		<javafx.version>21.0.5</javafx.version>
+		<javafx.version>25.0.5</javafx.version>
 		<dollar>$</dollar>
-		<!--
-			Overrides the pax-logging bundles shipped with Karaf ${karaf.version}, whose embedded
-			Log4j is vulnerable to CVE-2026-49844 (fixed in Log4j 2.25.5 / 2.26.1).
-			pax-logging 2.2.14 embeds Log4j 2.26.1. Remove this override once karaf.version
-			moves to a release whose own pax-logging is not affected.
-		-->
-		<pax.logging.version>2.2.14</pax.logging.version>
-		<pax.logging.system.dir>target/dependencies/apache-karaf-${karaf.version}/system/org/ops4j/pax/logging</pax.logging.system.dir>
 	</properties>
 
 	<dependencies>
@@ -116,25 +108,37 @@
 						<id>add-features-to-repo</id>
 						<phase>generate-resources</phase>
 						<goals>
-							<goal>features-add-to-repository</goal>
+              <goal>features-add-to-repository</goal>
 						</goals>
 						<configuration>
 							<descriptors>
-								<descriptor>mvn:org.apache.karaf.features/standard/${karaf.version}/xml/features
-								</descriptor>
-								<descriptor>mvn:org.cytoscape.distribution/features/${project.version}/xml/features
-								</descriptor>
+                <descriptor>mvn:org.apache.karaf.features/standard/${karaf.version}/xml/features</descriptor>
+                <descriptor>mvn:org.cytoscape.distribution/features/${project.version}/xml/features</descriptor>
+
+                <descriptor>mvn:org.apache.aries.jax.rs/org.apache.aries.jax.rs.features/2.0.2/xml</descriptor>
+                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
+                <descriptor>mvn:org.apache.karaf.features/specs/${karaf.version}/xml/features</descriptor>
+                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
+
 							</descriptors>
 							<features>
 								<feature>cytoscape-gui</feature>
-								<feature version="9.4.43.v20210629">jetty</feature>
+
 								<feature>scr</feature>
-								<feature>pax-web-core</feature>
-								<feature>pax-jetty</feature>
-								<feature>pax-http-jetty</feature>
-								<feature>pax-http</feature>
-								<feature>pax-web-http</feature>
-								<feature>http</feature>
+
+								<!-- Needed at boot (featuresBoot) or pulled in conditionally (cxf-commands, because
+								     shell + cxf-core are both installed). Without them the offline resolver
+								     cannot find their bundles and provisioning hangs silently. -->
+								<feature>wrap</feature>
+								<feature>cdi</feature>
+								<feature>spifly</feature>
+								<feature>cxf-commands</feature>
+
+                <feature>jaxb</feature>
+                <feature>jakarta.annotation</feature>
+                <!-- REST: Jersey + Jakarta REST + Pax Web http (cytoscape-rest is pulled in by cytoscape-karaf) -->
+                <feature>http-whiteboard</feature>
+
 							</features>
 							<includeMvnBasedDescriptors>true</includeMvnBasedDescriptors>
 							<repository>target/features-repo</repository>
@@ -243,6 +247,15 @@
 									<classifier>mac</classifier>
 									<outputDirectory>target/dependencies/openjfx/mac</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>mac</classifier>
+									<outputDirectory>target/dependencies/openjfx/mac</outputDirectory>
+								</artifactItem>
 
 								<!-- JavaFX Mac aarch64 -->
 								<artifactItem>
@@ -298,6 +311,15 @@
     								<artifactId>javafx-web</artifactId>
     								<version>${javafx.version}</version>
     								<type>jar</type>
+									<classifier>mac-aarch64</classifier>
+									<outputDirectory>target/dependencies/openjfx/mac_aarch64</outputDirectory>
+								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
 									<classifier>mac-aarch64</classifier>
 									<outputDirectory>target/dependencies/openjfx/mac_aarch64</outputDirectory>
 								</artifactItem>
@@ -359,6 +381,15 @@
 									<classifier>linux</classifier>
 									<outputDirectory>target/dependencies/openjfx/linux</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>linux</classifier>
+									<outputDirectory>target/dependencies/openjfx/linux</outputDirectory>
+								</artifactItem>
 
 								<!-- JavaFX Windows -->
 								<artifactItem>
@@ -417,6 +448,15 @@
 									<classifier>win</classifier>
 									<outputDirectory>target/dependencies/openjfx/win</outputDirectory>
 								</artifactItem>
+								<!-- javafx.web requires jdk.jsobject, which ships with JavaFX since 24 (and leaves the JDK in 26) -->
+								<artifactItem>
+									<groupId>org.openjfx</groupId>
+									<artifactId>jdk-jsobject</artifactId>
+									<version>${javafx.version}</version>
+									<type>jar</type>
+									<classifier>win</classifier>
+									<outputDirectory>target/dependencies/openjfx/win</outputDirectory>
+								</artifactItem>
 							</artifactItems>
 						</configuration>
 					</execution>
@@ -446,39 +486,6 @@
 						</configuration>
 					</execution>
 					<execution>
-						<!-- See pax.logging.version: put the patched pax-logging bundles into Karaf's system repo -->
-						<id>copy-pax-logging</id>
-						<phase>generate-resources</phase>
-						<goals>
-							<goal>copy</goal>
-						</goals>
-						<configuration>
-							<artifactItems>
-								<artifactItem>
-									<groupId>org.ops4j.pax.logging</groupId>
-									<artifactId>pax-logging-api</artifactId>
-									<version>${pax.logging.version}</version>
-									<type>jar</type>
-									<outputDirectory>${pax.logging.system.dir}/pax-logging-api/${pax.logging.version}</outputDirectory>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.ops4j.pax.logging</groupId>
-									<artifactId>pax-logging-log4j2</artifactId>
-									<version>${pax.logging.version}</version>
-									<type>jar</type>
-									<outputDirectory>${pax.logging.system.dir}/pax-logging-log4j2/${pax.logging.version}</outputDirectory>
-								</artifactItem>
-								<artifactItem>
-									<groupId>org.ops4j.pax.logging</groupId>
-									<artifactId>pax-logging-logback</artifactId>
-									<version>${pax.logging.version}</version>
-									<type>jar</type>
-									<outputDirectory>${pax.logging.system.dir}/pax-logging-logback/${pax.logging.version}</outputDirectory>
-								</artifactItem>
-							</artifactItems>
-						</configuration>
-					</execution>
-					<execution>
 						<id>copy</id>
 						<phase>generate-resources</phase>
 						<goals>
@@ -501,7 +508,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>aMatReader</artifactId>
-									<version>1.2.0</version>
+									<version>1.3.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -537,7 +544,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>psi-mi</artifactId>
-									<version>3.4.0</version>
+									<version>3.5.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -555,15 +562,15 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>webservice-psicquic-client</artifactId>
-									<version>3.6.1</version>
+									<version>3.7.0</version>
 									<type>jar</type>
 								</artifactItem>
-								<artifactItem>
+								<!--artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cy-rest</artifactId>
 									<version>3.13.3</version>
 									<type>jar</type>
-								</artifactItem>
+								</artifactItem-->
 								<!--artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>opencl-cycl</artifactId>
@@ -579,19 +586,19 @@
 								<artifactItem>
 									<groupId>org.cytoscape.diffusion</groupId>
 									<artifactId>diffusion</artifactId>
-									<version>1.6.4</version>
+									<version>1.7.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape.copycatLayout</groupId>
 									<artifactId>copycatLayout</artifactId>
-									<version>1.3.1</version>
+									<version>1.4.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>edu.ucsf.rbvi</groupId>
 									<artifactId>cyBrowser</artifactId>
-									<version>1.3.14</version>
+									<version>1.3.15</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -609,13 +616,19 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cy-ndex-2</artifactId>
-									<version>3.7.0</version>
+									<version>3.8.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>file-transfer</artifactId>
-									<version>1.3</version>
+									<version>1.4</version>
+									<type>jar</type>
+								</artifactItem>
+								<artifactItem>
+									<groupId>org.cytoscape</groupId>
+									<artifactId>cy-rest</artifactId>
+									<version>4.0.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -729,10 +742,10 @@
 									<value>-Dkaraf.startRemoteShell=false</value>
 								</replacement>
 								<replacement>
-									<token>--patch-module java.xml="${dollar}{KARAF_HOME}/lib/endorsed/org.apache.karaf.specs.java.xml-${karaf.version}.jar" \</token>
-									<value>--patch-module java.xml="${dollar}{KARAF_HOME}/lib/endorsed/org.apache.karaf.specs.java.xml-${karaf.version}.jar" \
+									<token>--enable-native-access=ALL-UNNAMED \</token>
+									<value>--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web \
                   -p "${dollar}{KARAF_HOME}/lib/openjfx/${dollar}{JAVAFX_DIR}" \
-                    --add-modules javafx.base,javafx.swing,javafx.media,javafx.web \
+                    --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web \
 									</value>
 								</replacement>
 							</replacements>
@@ -783,10 +796,10 @@
 									<value />
 								</replacement>
 								<replacement>
-									<token>--patch-module java.xml="%KARAF_HOME%\lib\endorsed\org.apache.karaf.specs.java.xml-${karaf.version}.jar" ^</token>
-									<value>--patch-module java.xml="%KARAF_HOME%\lib\endorsed\org.apache.karaf.specs.java.xml-${karaf.version}.jar" ^
+									<token>--enable-native-access=ALL-UNNAMED ^</token>
+									<value>--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web ^
                 -p "%KARAF_HOME%/lib/openjfx/win/" ^
-                --add-modules javafx.base,javafx.swing,javafx.media,javafx.web ^
+                --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web ^
 									</value>
 								</replacement>
 							</replacements>
@@ -865,11 +878,11 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/etc/startup.properties
 								</include>
 							</includes>
-							<regex>false</regex>
+							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>mvn\:org.fusesource.jansi/jansi/2.4.0 = 8</token>
+									<token>mvn\\:org[.]fusesource[.]jansi/jansi/[0-9.]+ = 8</token>
 									<value />
 								</replacement>
 							</replacements>
@@ -886,11 +899,11 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/features/standard/${karaf.version}/standard-${karaf.version}-features.xml
 								</include>
 							</includes>
-							<regex>false</regex>
+							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>&lt;bundle dependency="true" start-level="30"&gt;mvn:org.fusesource.jansi/jansi/2.4.0&lt;/bundle&gt;</token>
+									<token>&lt;bundle dependency="true" start-level="30"&gt;mvn:org[.]fusesource[.]jansi/jansi/[0-9.]+&lt;/bundle&gt;</token>
 									<value />
 								</replacement>
 							</replacements>
@@ -907,34 +920,12 @@
 								<include>target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/features/framework/${karaf.version}/framework-${karaf.version}-features.xml
 								</include>
 							</includes>
-							<regex>false</regex>
-							<unescape>false</unescape>
-							<replacements>
-								<replacement>
-									<token>&lt;bundle start-level="8"&gt;mvn:org.fusesource.jansi/jansi/2.4.0&lt;/bundle&gt;</token>
-									<value />
-								</replacement>
-							</replacements>
-						</configuration>
-					</execution>
-					<execution>
-						<!-- See pax.logging.version: point Karaf's boot bundles and framework features at the patched pax-logging -->
-						<id>patch-karaf-pax-logging-version</id>
-						<phase>compile</phase>
-						<goals>
-							<goal>replace</goal>
-						</goals>
-						<configuration>
-							<includes>
-								<include>target/dependencies/apache-karaf-${karaf.version}/etc/startup.properties</include>
-								<include>target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/features/framework/${karaf.version}/framework-${karaf.version}-features.xml</include>
-							</includes>
 							<regex>true</regex>
 							<unescape>false</unescape>
 							<replacements>
 								<replacement>
-									<token>(org[.]ops4j[.]pax[.]logging/pax-logging-(?:api|log4j2|logback))/[0-9][0-9.]*[0-9]</token>
-									<value>$1/${pax.logging.version}</value>
+									<token>&lt;bundle start-level="8"&gt;mvn:org[.]fusesource[.]jansi/jansi/[0-9.]+&lt;/bundle&gt;</token>
+									<value />
 								</replacement>
 							</replacements>
 						</configuration>
@@ -956,10 +947,6 @@
 				                <delete>
 				                    <fileset dir="target/dependencies/apache-karaf-${karaf.version}/system/org/fusesource" includes="**" />
 				                    <fileset dir="target/dependencies/apache-karaf-${karaf.version}/system/org/apache/karaf/wrapper" includes="**" />
-				                </delete>
-				                <!-- See pax.logging.version: drop Karaf's original (vulnerable) pax-logging jars -->
-				                <delete includeemptydirs="true">
-				                    <fileset dir="${pax.logging.system.dir}" includes="*/**" excludes="*/${pax.logging.version}/**" />
 				                </delete>
 				            </tasks>
 				        </configuration>
