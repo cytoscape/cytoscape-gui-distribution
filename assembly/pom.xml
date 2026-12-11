@@ -589,6 +589,12 @@
 									<version>2.0.7</version>
 									<type>jar</type>
 								</artifactItem>
+								<artifactItem>
+									<groupId>edu.ucsd.idekerlab</groupId>
+									<artifactId>cytoscape-mcp</artifactId>
+									<version>1.0.3</version>
+									<type>jar</type>
+								</artifactItem>
 							</artifactItems>
 							<outputDirectory>target/dependencies/apps</outputDirectory>
 							<useBaseVersion>true</useBaseVersion>
