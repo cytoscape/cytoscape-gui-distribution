@@ -130,14 +130,16 @@
 								     shell + cxf-core are both installed). Without them the offline resolver
 								     cannot find their bundles and provisioning hangs silently. -->
 								<feature>wrap</feature>
-								<feature>cdi</feature>
 								<feature>spifly</feature>
 								<feature>cxf-commands</feature>
 
                 <feature>jaxb</feature>
                 <feature>jakarta.annotation</feature>
-                <!-- REST: Jersey + Jakarta REST + Pax Web http (cytoscape-rest is pulled in by cytoscape-karaf) -->
+                <!-- REST: Jersey + Jakarta REST + Pax Web http. cytoscape-karaf boots cytoscape-rest, but its bundles
+                     only reach framework/system if the feature is listed here; otherwise Karaf has to find them in
+                     the user's ~/.m2 and CyREST doesn't start. -->
                 <feature>http-whiteboard</feature>
+                <feature>cytoscape-rest</feature>
 
 							</features>
 							<includeMvnBasedDescriptors>true</includeMvnBasedDescriptors>
@@ -628,7 +630,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cy-rest</artifactId>
-									<version>4.0.0</version>
+									<version>4.0.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
