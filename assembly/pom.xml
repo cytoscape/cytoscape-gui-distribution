@@ -600,7 +600,7 @@
 								<artifactItem>
 									<groupId>edu.ucsf.rbvi</groupId>
 									<artifactId>cyBrowser</artifactId>
-									<version>1.4.0</version>
+									<version>1.4.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
