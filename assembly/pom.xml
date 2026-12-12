@@ -740,6 +740,21 @@
 									<value>MAIN=org.cytoscape.launcher.internal.Launcher</value>
 								</replacement>
 								<replacement>
+									<!-- OpenCL drivers built on LLVM (PoCL, Mesa rusticl) replace the JVM's SIGSEGV, SIGBUS, SIGFPE and
+									     SIGILL handlers the first time they compile a kernel, so the next NullPointerException kills
+									     Cytoscape. Preloading libjsig keeps the JVM's handlers in front and chains to theirs. -->
+									<token># Determine the JVM vendor</token>
+									<value>if [ "`uname`" = "Linux" ]; then
+        JSIG="${dollar}{JAVA_HOME}/lib/libjsig.so"
+        [ -r "${dollar}{JSIG}" ] || JSIG="$(dirname "$(readlink -f "${dollar}{JAVA}")")/../lib/libjsig.so"
+        if [ -r "${dollar}{JSIG}" ]; then
+            export LD_PRELOAD="${dollar}{JSIG}${dollar}{LD_PRELOAD:+:${dollar}LD_PRELOAD}"
+        fi
+    fi
+
+    # Determine the JVM vendor</value>
+								</replacement>
+								<replacement>
 									<token>-Dkaraf.startRemoteShell=true</token>
 									<value>-Dkaraf.startRemoteShell=false</value>
 								</replacement>
