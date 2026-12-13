@@ -19,6 +19,9 @@
 		<maven.resources.escapeString>\</maven.resources.escapeString>
 		<javafx.version>25.0.5</javafx.version>
 		<dollar>$</dollar>
+		<!-- Written to etc/cytoscape-build.properties, so the launcher can tell when the bundle cache is stale. -->
+		<maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
+		<cytoscape.build.timestamp>${maven.build.timestamp}</cytoscape.build.timestamp>
 	</properties>
 
 	<dependencies>

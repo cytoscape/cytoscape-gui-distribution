@@ -70,10 +70,24 @@ public class Launcher {
 				File root = new File(dataPath);
 				deleteDirectory(root);
 			}));
+		} else {
+			validateBundleCache();
 		}
 		Main.main(args);
 	}
 	
+	private static void validateBundleCache() {
+		var karafData = new File(System.getProperty("karaf.data"));
+		var karafEtc = new File(System.getProperty("karaf.etc", join(File.separator, System.getProperty("karaf.base"), "etc")));
+		var configDir = new File(System.getProperty("user.home"), "CytoscapeConfiguration");
+
+		var validator = new BundleCacheValidator(karafData, karafEtc, configDir);
+		validator.clearTempDirectory();
+
+		var reason = validator.validate();
+		System.out.println(reason == null ? "Reusing bundle cache" : "Cleared bundle cache: " + reason);
+	}
+
 	private static void showSplashPanel() throws IOException {
 		var karafBase = new File(System.getProperty("karaf.base"));
 		System.out.println("karaf.base: " + karafBase);
