@@ -564,7 +564,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>webservice-psicquic-client</artifactId>
-									<version>3.7.0</version>
+									<version>3.7.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<!--artifactItem>
