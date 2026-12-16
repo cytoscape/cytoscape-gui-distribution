@@ -502,7 +502,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>sbml</artifactId>
-									<version>3.4.2</version>
+									<version>3.5.0</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
