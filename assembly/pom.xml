@@ -543,7 +543,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>network-merge</artifactId>
-									<version>3.9.6</version>
+									<version>3.9.7</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
