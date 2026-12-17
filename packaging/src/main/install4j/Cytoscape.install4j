@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<install4j version="10.0.4" transformSequenceNumber="10">
+<install4j version="11.0.5" transformSequenceNumber="11">
   <directoryPresets config="/home/cybuilder/cytoscape.p12" />
-  <application name="Cytoscape" applicationId="5211-3645-3154-2580" mediaDir="dist" mediaFilePattern="${compiler:sys.shortName}_${compiler:sys.version}_${compiler:sys.mediaName}" shortName="Cytoscape" publisher="Cytoscape Consortium" publisherWeb="http://www.cytoscape.org" version="${version}" macVolumeId="60ff7381dde234ab" javaMinVersion="17.0.2" javaMaxVersion="17" allowBetaVM="true" jdkMode="jdk">
+  <application name="Cytoscape" applicationId="5211-3645-3154-2580" mediaDir="dist" mediaFilePattern="${compiler:sys.shortName}_${compiler:sys.version}_${compiler:sys.mediaName}" shortName="Cytoscape" publisher="Cytoscape Consortium" publisherWeb="http://www.cytoscape.org" version="${version}" macVolumeId="60ff7381dde234ab" javaMinVersion="25" javaMaxVersion="25" allowBetaVM="true" jdkMode="jdk">
     <searchSequence>
+      <installations />
       <registry />
       <envVar name="JAVA_HOME" />
     </searchSequence>
@@ -19,9 +20,11 @@
         <entry>lwjgl-*</entry>
         <entry>gui-cmdline-parser-impl-*</entry>
         <entry>install4j-*</entry>
+        <entry>jline-*</entry>
+        <entry>jansi-*</entry>
       </macSearchedJars>
     </codeSigning>
-    <jreBundles jdkProviderId="Adoptium" release="17/jdk-17.0.2+8" />
+    <jreBundles jdkProviderId="Adoptium" release="25/jdk-25.0.5.1+2" />
   </application>
   <files>
     <filesets>
@@ -104,23 +107,10 @@
       <executable name="Cytoscape" iconSet="true" iconFile="${basedir}/src/main/images/cytoscape3-icon-trans-128x128.ico" executableDir="." stderrFile="output.log" executableMode="gui" dpiAware="false">
         <versionInfo fileVersion="${compiler:WINDOWS_VERSION}" fileDescription="Cytoscape" legalCopyright="Cytoscape Consortium" internalName="${compiler:sys.shortName}" />
       </executable>
-      <java mainClass="org.cytoscape.launcher.internal.Launcher" vmParameters="--add-reads=java.xml=java.logging --add-exports=java.base/org.apache.karaf.specs.locator=java.xml,ALL-UNNAMED --patch-module java.base=&quot;${launcher:sys.launcherDirectory}/framework/lib/endorsed/org.apache.karaf.specs.locator-4.3.9.jar&quot; --patch-module java.xml=&quot;${launcher:sys.launcherDirectory}/framework/lib/endorsed/org.apache.karaf.specs.java.xml-4.3.9.jar&quot; -p &quot;${launcher:sys.launcherDirectory}/framework/lib/openjfx/${compiler:JAVAFX_NATIVE_DIR}&quot; --add-modules javafx.base,javafx.swing,javafx.media,javafx.web --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.naming/javax.naming.spi=ALL-UNNAMED --add-opens java.rmi/sun.rmi.transport.tcp=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.file=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.ftp=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.https=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED --add-exports=java.base/sun.net.www.content.text=ALL-UNNAMED --add-exports=jdk.xml.dom/org.w3c.dom.html=ALL-UNNAMED --add-exports=jdk.naming.rmi/com.sun.jndi.url.rmi=ALL-UNNAMED --add-exports=java.rmi/sun.rmi.registry=ALL-UNNAMED --add-exports=java.security.sasl/com.sun.security.sasl=ALL-UNNAMED -Dkaraf.instances=&quot;${launcher:sys.launcherDirectory}/framework/instances&quot; -Dkaraf.home=&quot;${launcher:sys.launcherDirectory}/framework&quot; -Dkaraf.base=&quot;${launcher:sys.launcherDirectory}/framework&quot; -Dkaraf.data=&quot;${installer:sys.userHome}/CytoscapeConfiguration/3/karaf_data&quot; -Dkaraf.etc=&quot;${launcher:sys.launcherDirectory}/framework/etc&quot; -Dkaraf.log=&quot;${installer:sys.userHome}/CytoscapeConfiguration/3/karaf_data/log&quot; -Dkaraf.restart.jvm.supported=true -Djava.util.logging.config.file=&quot;${launcher:sys.launcherDirectory}/framework/etc/java.util.logging.properties&quot; -Dcytoscape.home=&quot;${launcher:sys.launcherDirectory}&quot; -Dkaraf.startLocalConsole=false -Dkaraf.startRemoteShell=false -Djdk.util.zip.disableZip64ExtraFieldValidation=true">
+      <java mainClass="org.cytoscape.launcher.internal.Launcher" vmParameters="--enable-native-access=ALL-UNNAMED,javafx.graphics,javafx.media,javafx.web -p &quot;${launcher:sys.launcherDirectory}/framework/lib/openjfx/${compiler:JAVAFX_NATIVE_DIR}&quot; --add-modules java.desktop,javafx.base,javafx.swing,javafx.media,javafx.web --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.naming/javax.naming.spi=ALL-UNNAMED --add-opens java.rmi/sun.rmi.transport.tcp=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.file=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.ftp=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.https=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED --add-exports=java.base/sun.net.www.content.text=ALL-UNNAMED --add-exports=jdk.xml.dom/org.w3c.dom.html=ALL-UNNAMED --add-exports=jdk.naming.rmi/com.sun.jndi.url.rmi=ALL-UNNAMED --add-exports=java.rmi/sun.rmi.registry=ALL-UNNAMED --add-exports=java.security.sasl/com.sun.security.sasl=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED -Dkaraf.instances=&quot;${launcher:sys.launcherDirectory}/framework/instances&quot; -Dkaraf.home=&quot;${launcher:sys.launcherDirectory}/framework&quot; -Dkaraf.base=&quot;${launcher:sys.launcherDirectory}/framework&quot; -Dkaraf.data=&quot;${installer:sys.userHome}/CytoscapeConfiguration/3/karaf_data&quot; -Dkaraf.etc=&quot;${launcher:sys.launcherDirectory}/framework/etc&quot; -Dkaraf.log=&quot;${installer:sys.userHome}/CytoscapeConfiguration/3/karaf_data/log&quot; -Dkaraf.restart.jvm.supported=true -Djava.util.logging.config.file=&quot;${launcher:sys.launcherDirectory}/framework/etc/java.util.logging.properties&quot; -Dcytoscape.home=&quot;${launcher:sys.launcherDirectory}&quot; -Dkaraf.startLocalConsole=false -Dkaraf.startRemoteShell=false -Djdk.util.zip.disableZip64ExtraFieldValidation=true">
         <classPath>
-          <scanDirectory location="." failOnError="false" />
-          <directory location="lib/boot" failOnError="false" />
-          <archive location="./framework/lib/boot/branding-${version}.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/karaf-launcher-${version}.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/org.apache.karaf.diagnostic.boot-4.3.9.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/org.apache.karaf.jaas.boot-4.3.9.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/org.apache.karaf.main-4.3.9.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/org.apache.karaf.specs.activator-4.3.9.jar" failOnError="false" />
-          <archive location="./framework/lib/boot/osgi.core-7.0.0.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/istack-commons-runtime-3.0.10.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/jakarta.xml.bind-api-2.3.3.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/org.apache.servicemix.specs.activation-api-1.2.1-1.2.1_3.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/javax.annotation-api-1.3.2.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/jaxb-runtime-2.3.3.jar" failOnError="false" />
-          <archive location="./framework/lib/jdk9plus/txw2-2.3.3.jar" failOnError="false" />
+          <scanDirectory location="framework/lib/boot" failOnError="true" />
+          <scanDirectory location="framework/lib/jdk9plus" failOnError="true" />
         </classPath>
         <modulePath>
           <directory location="./framework/lib/openjfx/${compiler:JAVAFX_NATIVE_DIR}/" failOnError="false" />
@@ -153,7 +143,7 @@
         <startup>
           <screen id="5" beanClass="com.install4j.runtime.beans.screens.StartupScreen" rollbackBarrierExitCode="0">
             <actions>
-              <action id="343" beanClass="com.install4j.runtime.beans.actions.misc.RequestPrivilegesAction" actionElevationType="none" failureStrategy="askRetryQuit" errorMessage="Installing Cytoscape without Administrator privileges may result in unexpected behavior. Continue at your own risk.">
+              <action id="343" beanClass="com.install4j.runtime.beans.actions.misc.RequestPrivilegesAction" actionElevationType="none" failureStrategy="ask" errorMessage="Installing Cytoscape without Administrator privileges may result in unexpected behavior. Continue at your own risk.">
                 <serializedBean>
                   <property name="failIfNotObtainedMac" type="boolean" value="false" />
                   <property name="failIfNotObtainedWin" type="boolean" value="false" />
@@ -1110,7 +1100,6 @@ shareStatisticsDate=${compiler:sys.date} ${compiler:sys.time}
               <action id="398" beanClass="com.install4j.runtime.beans.actions.misc.AddVmOptionsAction" actionElevationType="elevated">
                 <serializedBean>
                   <property name="launcherId" type="string">3</property>
-                  <property name="macosVmOptionsType" type="enum" class="com.install4j.runtime.beans.actions.misc.MacosVmOptionsType" value="OUTER" />
                   <property name="vmOptions" type="array" elementType="string" length="1">
                     <element index="0">${installer:vmoptions}</element>
                   </property>
@@ -1528,9 +1517,9 @@ return console.askYesNo(message, true);
       <variables>
         <variable name="JAVAFX_NATIVE_DIR" value="win" />
       </variables>
-      <jreBundle jreBundleSource="preCreated" includedJre="windows-amd64-17.0.5" bundleType="dynamic" bundleUrl="https://cytoscape-builds.ucsd.edu/jres/windows-amd64-17.0.5.tar.gz" sharingId="org.cytoscape.jre" />
+      <jreBundle jreBundleSource="preCreated" includedJre="windows-amd64-25.0.5.1" />
     </windows>
-    <macosFolder name="macos x64" id="9" installDir="Cytoscape_v${compiler:sys.version}" overridePrincipalLanguage="true">
+    <macosFolder name="macos x64" id="9" installDir="Cytoscape_v${compiler:sys.version}" overridePrincipalLanguage="true" architecture="amd64">
       <excludedComponents>
         <component id="234" />
         <component id="235" />
@@ -1544,7 +1533,7 @@ return console.askYesNo(message, true);
       <variables>
         <variable name="JAVAFX_NATIVE_DIR" value="mac" />
       </variables>
-      <jreBundle jreBundleSource="preCreated" includedJre="macos-amd64-17.0.5" bundleType="dynamic" bundleUrl="https://cytoscape-builds.ucsd.edu/jres/macos-amd64-17.0.5.tar.gz" />
+      <jreBundle jreBundleSource="preCreated" includedJre="macos-amd64-25.0.5.1" />
     </macosFolder>
     <macosFolder name="macos aarch64" id="637" installDir="Cytoscape_v${compiler:sys.version}" overridePrincipalLanguage="true" architecture="aarch64" signLaunchers="true">
       <excludedComponents>
@@ -1560,7 +1549,7 @@ return console.askYesNo(message, true);
       <variables>
         <variable name="JAVAFX_NATIVE_DIR" value="mac_aarch64" />
       </variables>
-      <jreBundle jreBundleSource="preCreated" includedJre="macos-aarch64-17.0.5" bundleType="dynamic" bundleUrl="https://cytoscape-builds.ucsd.edu/jres/macos-aarch64-17.0.5.tar.gz" />
+      <jreBundle jreBundleSource="preCreated" includedJre="macos-aarch64-25.0.5.1" />
     </macosFolder>
     <unixInstaller name="unix" id="12" installDir="Cytoscape_v${compiler:sys.version}" overridePrincipalLanguage="true">
       <excludedComponents>

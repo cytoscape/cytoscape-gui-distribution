@@ -113,7 +113,7 @@ if exist "%TestPath%" (
 
 
 :: Look for desired java in install4j shared installation directory
-set DesiredJVM=17
+set DesiredJVM=25
 
 set TestPath=%CommonProgramFiles%\i4j_jres
 
@@ -154,8 +154,8 @@ if defined CY_DEBUG_START (
 
 :: No JVM found under Cytoscape install or in CommonFiles ... 
 :: try going through the registry.
-:: For Java 17 Oracle, the registry lists the "CurrentVersion" as the 
-:: specific version (e.g., 17.0.13)
+:: For Java 25 Oracle, the registry lists the "CurrentVersion" as the 
+:: specific version (e.g., 25.0.1)
 :: The JavaHome subkey under the version has a path value.
 :: So, our drill is to get the CurrentVersion, then 
 :: get the path from JavaHome. There could be other
