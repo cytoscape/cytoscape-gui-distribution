@@ -35,7 +35,7 @@ sha256() { if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum 
 bundle() {
 	local api="https://api.adoptium.net/v3/assets/release_name/eclipse/${RELEASE/+/%2B}"
 	local sum url name archive root
-	read -r sum url name < <(curl -sSfL "$api?os=$1&architecture=$2&image_type=jre&heap_size=normal&jvm_impl=hotspot&project=jdk" |
+	read -r sum url name < <(curl -sSfL "$api?os=$1&architecture=$2&image_type=jdk&heap_size=normal&jvm_impl=hotspot&project=jdk" |
 		python3 -c 'import json,sys; p=json.load(sys.stdin)["binaries"][0]["package"]; print(p["checksum"],p["link"],p["name"])')
 
 	archive="${TEMURIN_DIR:-$WORK}/$name"
@@ -54,6 +54,15 @@ bundle() {
 	# The archive has a single top folder; its contents become the bundle root:
 	# bin, lib, ... on Windows and Contents on macOS.
 	root=$(echo "$WORK/$3"/*)
+
+	# If found remove src.zip which is the source code for the bundle
+	# Removing this file saves ~50mb 
+    if [ "$1" = "mac" ]; then
+        rm -f "$root/Contents/Home/lib/src.zip"
+    else
+        rm -f "$root/lib/src.zip"
+    fi
+
 	(cd "$root" && chmod -R u+rwX,go+rX . && COPYFILE_DISABLE=1 tar czf "$OUT/$3-$VERSION.tar.gz" *)
 	echo "$OUT/$3-$VERSION.tar.gz"
 }
