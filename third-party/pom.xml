@@ -164,11 +164,6 @@
         <artifactId>jfree-jcommon</artifactId>
         <version>1.0.15</version>
     </dependency>
-    <dependency>
-        <groupId>cytoscape-temp</groupId>
-        <artifactId>violinstrings</artifactId>
-        <version>1.0.2</version>
-    </dependency>
     <!--dependency>
         <groupId>cytoscape-temp</groupId>
         <artifactId>jsbml</artifactId>
@@ -230,16 +225,6 @@
         <version>chargebee-1.0</version>
     </dependency>
     <dependency>
-        <groupId>org.apache.httpcomponents</groupId>
-        <artifactId>httpclient</artifactId>
-        <version>4.5.13</version>
-    </dependency>
-    <dependency>
-        <groupId>org.apache.httpcomponents</groupId>
-        <artifactId>httpcore</artifactId>
-        <version>4.4.15</version>
-    </dependency>
-    <dependency>
         <groupId>org.puremvc</groupId>
         <artifactId>PureMVC_Java_MultiCore</artifactId>
         <version>1.0.7</version>
@@ -271,17 +256,6 @@
         <scope>provided</scope>
     </dependency>
 
-    <!-- https://mvnrepository.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api -->
-    <dependency>
-        <groupId>jakarta.xml.bind</groupId>
-        <artifactId>jakarta.xml.bind-api</artifactId>
-        <version>4.0.2</version>
-    </dependency>
-    <dependency>
-        <groupId>org.glassfish.jaxb</groupId>
-        <artifactId>jaxb-runtime</artifactId>
-        <version>4.0.5</version>
-    </dependency>
 
 
     <dependency>
