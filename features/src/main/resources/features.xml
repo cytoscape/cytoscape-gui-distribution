@@ -101,10 +101,20 @@
          if possible. -->
     <bundle start-level="103">mvn:org.cytoscape.distribution/third-party/${project.version}</bundle>
 
-    <!-- Libraries shared by several core bundles, one copy each. Hidden from apps:
-         see core-libs/pom.xml. -->
+    <!-- Libraries that core uses, one copy each. Apps see only the packages they
+         already use: see core-libs/pom.xml. -->
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-commonscli/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-freehep/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-guava/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-itext/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-javahelp/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-jfreechart/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-json/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-l2fprod/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-opencsv/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-parallelcolt/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-svgsalamander/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-swingx/${project.version}</bundle>
 
     <!-- The following bundles have issues with being inlined into the
          third-party bundle. -->

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.cytoscape.distribution</groupId>
+    <artifactId>core-libs</artifactId>
+    <version>3.11.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>core-lib-guava</artifactId>
+  <packaging>bundle</packaging>
+  <name>Cytoscape Core Library: Guava (${project.artifactId})</name>
+
+  <properties>
+    <library.version>22.0</library.version>
+    <library.app.version>${library.version}</library.app.version>
+    <library.packages>com.google.*</library.packages>
+    <!-- Packages that apps still import: see core-libs/pom.xml -->
+    <library.app.packages>
+      com.google.common.base;
+      com.google.common.cache;
+      com.google.common.collect;
+      com.google.common.primitives;
+      com.google.common.reflect;
+      com.google.common.util.concurrent
+    </library.app.packages>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>guava</artifactId>
+      <version>22.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <configuration>
+          <instructions>
+            <_exportcontents>${app.visible.exports},${core.only.exports}</_exportcontents>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

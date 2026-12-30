@@ -13,21 +13,43 @@
   <name>Cytoscape Core Libraries (${project.artifactId})</name>
 
   <!--
-    Libraries that more than one core bundle uses, one bundle per library, so that Cytoscape
-    ships a single copy of each (CYTOSCAPE-13093).
+    Libraries that core uses, one bundle per library, so that Cytoscape ships a single copy of
+    each and core doesn't need the third-party bundle (CYTOSCAPE-13093).
 
-    They are for core only. The exports have a mandatory attribute, so a bundle can import them
-    only by naming it:
+    Core bundles import the packages by naming an attribute that every export here has:
 
       com.l2fprod.common.*;cytoscape.core=internal
 
-    App bundles that import the package without it, or with DynamicImport-Package, don't see it.
-    Apps should embed their own copy.
+    Packages are core-only by default: the attribute is mandatory, so an app that imports the
+    package without it, or with DynamicImport-Package, doesn't see it. New apps should embed their
+    own copy.
+
+    The packages in library.app.packages are the exception. Apps on the App Store already use
+    them, so for those the attribute is optional and a plain import works. Remove a package from
+    the list once no app needs it. While a library has any, updating it can break those apps.
   -->
   <modules>
+    <module>commonscli</module>
+    <module>freehep</module>
+    <module>guava</module>
+    <module>itext</module>
+    <module>javahelp</module>
+    <module>jfreechart</module>
+    <module>json</module>
     <module>l2fprod</module>
+    <module>opencsv</module>
+    <module>parallelcolt</module>
     <module>svgsalamander</module>
+    <module>swingx</module>
   </modules>
+
+  <properties>
+    <!-- The version third-party gave most of these packages. Some apps depend on it: DynDiffNet
+         imports JFreeChart as [3.0,4). -->
+    <library.app.version>${project.version}</library.app.version>
+    <app.visible.exports>${library.app.packages};version="${library.app.version}";cytoscape.core=internal;-noimport:=true</app.visible.exports>
+    <core.only.exports>${library.packages};version="${library.version}";cytoscape.core=internal;mandatory:="cytoscape.core";-noimport:=true</core.only.exports>
+  </properties>
 
   <build>
     <plugins>
@@ -49,7 +71,7 @@
             <Bundle-SymbolicName>org.cytoscape.${project.artifactId}</Bundle-SymbolicName>
             <Bundle-Version>${project.version}</Bundle-Version>
             <Embed-Dependency>*;inline=true;scope=compile</Embed-Dependency>
-            <_exportcontents>${library.packages};version="${library.version}";cytoscape.core=internal;mandatory:="cytoscape.core";-noimport:=true</_exportcontents>
+            <_exportcontents>${core.only.exports}</_exportcontents>
             <!-- Only parts of the libraries that Cytoscape never calls need packages outside the JDK -->
             <Import-Package>*;resolution:=optional</Import-Package>
           </instructions>

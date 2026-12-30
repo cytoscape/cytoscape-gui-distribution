@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.cytoscape.distribution</groupId>
+    <artifactId>core-libs</artifactId>
+    <version>3.11.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>core-lib-jfreechart</artifactId>
+  <packaging>bundle</packaging>
+  <name>Cytoscape Core Library: JFreeChart and JCommon (${project.artifactId})</name>
+
+  <properties>
+    <library.version>1.0.13</library.version>
+    <library.packages>com.keypoint.*;org.jfree.*</library.packages>
+    <!-- Packages that apps still import: see core-libs/pom.xml -->
+    <library.app.packages>
+      org.jfree;
+      org.jfree.base;
+      org.jfree.chart;
+      org.jfree.chart.annotations;
+      org.jfree.chart.axis;
+      org.jfree.chart.entity;
+      org.jfree.chart.event;
+      org.jfree.chart.labels;
+      org.jfree.chart.plot;
+      org.jfree.chart.renderer;
+      org.jfree.chart.renderer.category;
+      org.jfree.chart.renderer.xy;
+      org.jfree.chart.title;
+      org.jfree.data;
+      org.jfree.data.category;
+      org.jfree.data.general;
+      org.jfree.data.statistics;
+      org.jfree.data.xy;
+      org.jfree.date;
+      org.jfree.io;
+      org.jfree.layout;
+      org.jfree.text;
+      org.jfree.ui;
+      org.jfree.ui.about;
+      org.jfree.util
+    </library.app.packages>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>cytoscape-temp</groupId>
+      <artifactId>jfree-jfreechart</artifactId>
+      <version>1.0.13</version>
+    </dependency>
+    <dependency>
+      <groupId>cytoscape-temp</groupId>
+      <artifactId>jfree-jcommon</artifactId>
+      <version>1.0.15</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <configuration>
+          <instructions>
+            <_exportcontents>${app.visible.exports},${core.only.exports}</_exportcontents>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

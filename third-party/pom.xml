@@ -60,34 +60,9 @@
   <dependencies>
     <!-- Third-party dependencies -->
     <dependency>
-        <groupId>com.lowagie</groupId>
-        <artifactId>itext</artifactId>
-        <version>2.0.8</version>
-    </dependency>
-    <dependency>
-        <groupId>cytoscape-temp</groupId>
-        <artifactId>org.swinglabs.swingx</artifactId>
-        <version>1.6.1</version>
-    </dependency>
-    <dependency>
-        <groupId>net.sf.opencsv</groupId>
-        <artifactId>opencsv</artifactId>
-        <version>2.1</version>
-    </dependency>
-    <dependency>
-        <groupId>cytoscape-sun</groupId>
-        <artifactId>jhall</artifactId>
-        <version>1.0</version>
-    </dependency>
-    <dependency>
         <groupId>commons-collections</groupId>
         <artifactId>commons-collections</artifactId>
         <version>3.2.1</version>
-    </dependency>
-    <dependency>
-        <groupId>cytoscape-temp</groupId>
-        <artifactId>parallelcolt</artifactId>
-        <version>0.9.4</version>
     </dependency>
     <dependency>
         <groupId>org.apache.lucene</groupId>
@@ -98,56 +73,6 @@
         <groupId>org.swinglabs</groupId>
         <artifactId>swing-layout</artifactId>
         <version>1.0.3</version>
-    </dependency>
-    <dependency>
-		<groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsio</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphics2d</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsbase</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-io</artifactId>
-        <version>2.2.2</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsio-ps</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsio-pdf</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsio-svg</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>org.freehep</groupId>
-        <artifactId>freehep-graphicsio-java</artifactId>
-        <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>cytoscape-temp</groupId>
-        <artifactId>jfree-jfreechart</artifactId>
-        <version>1.0.13</version>
-    </dependency>
-    <dependency>
-        <groupId>cytoscape-temp</groupId>
-        <artifactId>jfree-jcommon</artifactId>
-        <version>1.0.15</version>
     </dependency>
     <!--dependency>
         <groupId>cytoscape-temp</groupId>
@@ -198,21 +123,6 @@
         <groupId>commons-lang</groupId>
         <artifactId>commons-lang</artifactId>
         <version>2.4</version>
-    </dependency>
-    <dependency>
-        <groupId>com.google.guava</groupId>
-        <artifactId>guava</artifactId>
-        <version>22.0</version>
-    </dependency>
-    <dependency>
-        <groupId>org.json</groupId>
-        <artifactId>org.json</artifactId>
-        <version>chargebee-1.0</version>
-    </dependency>
-    <dependency>
-        <groupId>commons-cli</groupId>
-        <artifactId>commons-cli</artifactId>
-        <version>1.2</version>
     </dependency>
     <dependency>
         <groupId>psidev.psi.mi</groupId>

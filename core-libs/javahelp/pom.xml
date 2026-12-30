@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.cytoscape.distribution</groupId>
+    <artifactId>core-libs</artifactId>
+    <version>3.11.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>core-lib-javahelp</artifactId>
+  <packaging>bundle</packaging>
+  <name>Cytoscape Core Library: JavaHelp (${project.artifactId})</name>
+
+  <properties>
+    <library.version>1.0</library.version>
+    <library.packages>com.sun.java.help.*;javax.help.*</library.packages>
+    <!-- Packages that apps still import: see core-libs/pom.xml -->
+    <library.app.packages>
+      javax.help
+    </library.app.packages>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>cytoscape-sun</groupId>
+      <artifactId>jhall</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <configuration>
+          <instructions>
+            <_exportcontents>${app.visible.exports},${core.only.exports}</_exportcontents>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
