@@ -41,6 +41,7 @@
     <module>parallelcolt</module>
     <module>svgsalamander</module>
     <module>swingx</module>
+    <module>woodstox</module>
   </modules>
 
   <properties>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.cytoscape.distribution</groupId>
+    <artifactId>core-libs</artifactId>
+    <version>3.11.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>core-lib-woodstox</artifactId>
+  <packaging>bundle</packaging>
+  <name>Cytoscape Core Library: Woodstox and Stax2 (${project.artifactId})</name>
+
+  <properties>
+    <library.version>6.6.2</library.version>
+    <library.packages>com.ctc.wstx.*;org.codehaus.stax2.*</library.packages>
+    <!-- Packages that the bundled SBML and BioPAX apps import: see core-libs/pom.xml -->
+    <library.app.packages>
+      com.ctc.wstx.stax;
+      org.codehaus.stax2;
+      org.codehaus.stax2.io;
+      org.codehaus.stax2.ri;
+      org.codehaus.stax2.ri.evt;
+      org.codehaus.stax2.typed
+    </library.app.packages>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.fasterxml.woodstox</groupId>
+      <artifactId>woodstox-core</artifactId>
+      <version>${library.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.codehaus.woodstox</groupId>
+      <artifactId>stax2-api</artifactId>
+      <version>4.2.1</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <configuration>
+          <instructions>
+            <_exportcontents>${app.visible.exports},${core.only.exports}</_exportcontents>
+            <!-- Woodstox's classes ask for OSGi's service loader support, which nothing here needs -->
+            <_removeheaders>Require-Capability,Provide-Capability</_removeheaders>
+          </instructions>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -115,6 +115,7 @@
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-parallelcolt/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-svgsalamander/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-swingx/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-woodstox/${project.version}</bundle>
 
     <!-- The following bundles have issues with being inlined into the
          third-party bundle. -->
