@@ -58,6 +58,7 @@
 			</activation>
 			<modules>
 				<module>third-party</module>
+				<module>core-libs</module>
 				<module>splash-launcher</module>
 				<module>splash-updater-impl</module>
 				<module>launcher</module>
@@ -78,6 +79,7 @@
 				<activeByDefault>false</activeByDefault>
 			</activation>
 			<modules>
+				<module>core-libs</module>
 				<module>splash-launcher</module>
 				<module>launcher</module>
 				<module>cmdline-impl</module>

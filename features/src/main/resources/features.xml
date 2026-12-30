@@ -101,6 +101,11 @@
          if possible. -->
     <bundle start-level="103">mvn:org.cytoscape.distribution/third-party/${project.version}</bundle>
 
+    <!-- Libraries shared by several core bundles, one copy each. Hidden from apps:
+         see core-libs/pom.xml. -->
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-l2fprod/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-svgsalamander/${project.version}</bundle>
+
     <!-- The following bundles have issues with being inlined into the
          third-party bundle. -->
 
