@@ -62,7 +62,9 @@
     <bundle>mvn:jakarta.validation/jakarta.validation-api/3.0.2</bundle>
 
     <!-- HK2 (Jersey's injection manager) -->
-    <bundle>mvn:org.glassfish.hk2/osgi-resource-locator/1.0.3</bundle>
+    <!-- Starts early: HK2 looks for its implementation only once, and if CyREST starts before this
+         bundle, every REST endpoint fails until Cytoscape is restarted. -->
+    <bundle start-level="100">mvn:org.glassfish.hk2/osgi-resource-locator/1.0.3</bundle>
     <bundle>mvn:org.glassfish.hk2.external/aopalliance-repackaged/3.0.6</bundle>
     <bundle>mvn:org.javassist/javassist/3.30.2-GA</bundle>
     <bundle>mvn:org.glassfish.hk2/hk2-utils/3.0.6</bundle>

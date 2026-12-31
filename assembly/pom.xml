@@ -118,10 +118,7 @@
                 <descriptor>mvn:org.apache.karaf.features/standard/${karaf.version}/xml/features</descriptor>
                 <descriptor>mvn:org.cytoscape.distribution/features/${project.version}/xml/features</descriptor>
 
-                <descriptor>mvn:org.apache.aries.jax.rs/org.apache.aries.jax.rs.features/2.0.2/xml</descriptor>
-                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
                 <descriptor>mvn:org.apache.karaf.features/specs/${karaf.version}/xml/features</descriptor>
-                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
 
 							</descriptors>
 							<features>
@@ -129,12 +126,10 @@
 
 								<feature>scr</feature>
 
-								<!-- Needed at boot (featuresBoot) or pulled in conditionally (cxf-commands, because
-								     shell + cxf-core are both installed). Without them the offline resolver
-								     cannot find their bundles and provisioning hangs silently. -->
+								<!-- Needed at boot (featuresBoot). Without them the offline resolver cannot
+								     find their bundles and provisioning hangs silently. -->
 								<feature>wrap</feature>
 								<feature>spifly</feature>
-								<feature>cxf-commands</feature>
 
                 <feature>jaxb</feature>
                 <feature>jakarta.annotation</feature>
@@ -549,7 +544,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>psi-mi</artifactId>
-									<version>3.5.0</version>
+									<version>3.5.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -591,13 +586,13 @@
 								<artifactItem>
 									<groupId>org.cytoscape.diffusion</groupId>
 									<artifactId>diffusion</artifactId>
-									<version>1.7.1</version>
+									<version>1.7.2</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape.copycatLayout</groupId>
 									<artifactId>copycatLayout</artifactId>
-									<version>1.4.1</version>
+									<version>1.4.2</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -615,13 +610,13 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cx-support</artifactId>
-									<version>2.8.5</version>
+									<version>2.8.6</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>cy-ndex-2</artifactId>
-									<version>3.8.1</version>
+									<version>3.8.2</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -651,13 +646,13 @@
 								<artifactItem>
 									<groupId>org.nrnb.gsoc</groupId>
 									<artifactId>enrichment</artifactId>
-									<version>2.0.7</version>
+									<version>2.0.8</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>edu.ucsd.idekerlab</groupId>
 									<artifactId>cytoscape-mcp</artifactId>
-									<version>1.1.0</version>
+									<version>1.1.1</version>
 									<type>jar</type>
 								</artifactItem>
 							</artifactItems>
