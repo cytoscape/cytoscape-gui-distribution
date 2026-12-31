@@ -118,10 +118,7 @@
                 <descriptor>mvn:org.apache.karaf.features/standard/${karaf.version}/xml/features</descriptor>
                 <descriptor>mvn:org.cytoscape.distribution/features/${project.version}/xml/features</descriptor>
 
-                <descriptor>mvn:org.apache.aries.jax.rs/org.apache.aries.jax.rs.features/2.0.2/xml</descriptor>
-                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
                 <descriptor>mvn:org.apache.karaf.features/specs/${karaf.version}/xml/features</descriptor>
-                <descriptor>mvn:org.apache.cxf.karaf/apache-cxf/3.6.5/xml/features</descriptor>
 
 							</descriptors>
 							<features>
@@ -129,12 +126,10 @@
 
 								<feature>scr</feature>
 
-								<!-- Needed at boot (featuresBoot) or pulled in conditionally (cxf-commands, because
-								     shell + cxf-core are both installed). Without them the offline resolver
-								     cannot find their bundles and provisioning hangs silently. -->
+								<!-- Needed at boot (featuresBoot). Without them the offline resolver cannot
+								     find their bundles and provisioning hangs silently. -->
 								<feature>wrap</feature>
 								<feature>spifly</feature>
-								<feature>cxf-commands</feature>
 
                 <feature>jaxb</feature>
                 <feature>jakarta.annotation</feature>
