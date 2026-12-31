@@ -104,6 +104,7 @@
     <!-- Libraries that core uses, one copy each. Apps see only the packages they
          already use: see core-libs/pom.xml. -->
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-commonscli/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-commonsio/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-freehep/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-guava/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-itext/${project.version}</bundle>
@@ -123,10 +124,6 @@
     <!-- This is a mess.  It embeds all of its dependencies and mangles their
          package names.  It also exports all of that junk. -->
     <!--bundle start-level="103">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xmlbeans/2.4.0_5</bundle -->
-
-    <!-- This bundle has dependencies on version 1.4 of itself.  Also a
-         mess.  Inlining causes problems. -->
-    <bundle start-level="103">mvn:commons-io/commons-io/2.1</bundle>
 
     <!-- Not going to inline this either. Because of dependencies... -->
     <!--bundle start-level="103">mvn:cytoscape-temp/uk.ac.ebi.enfin.mi.cluster.micluster/1.7.14</bundle-->

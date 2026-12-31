@@ -75,6 +75,12 @@
         <artifactId>guava</artifactId>
         <version>22.0</version>
     </dependency>
+    <!-- For apps. Core uses the newer version in core-libs. -->
+    <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.1</version>
+    </dependency>
     <dependency>
         <groupId>org.swinglabs</groupId>
         <artifactId>swing-layout</artifactId>
@@ -200,7 +206,7 @@
                     <Bundle-SymbolicName>${bundle.symbolicName}</Bundle-SymbolicName>
                     <Bundle-Version>${project.version}</Bundle-Version>
                     <Embed-Dependency>*;inline=true;scope=compile</Embed-Dependency>
-                    <!-- Of Guava, only the packages that apps use -->
+                    <!-- Of Guava and Commons IO, only the packages that apps use -->
                     <_exportcontents>
                       com.google.common.base,
                       com.google.common.cache,
@@ -209,6 +215,9 @@
                       com.google.common.reflect,
                       com.google.common.util.concurrent,
                       !com.google.*,
+                      org.apache.commons.io,
+                      org.apache.commons.io.input,
+                      !org.apache.commons.io.*,
                       *
                     </_exportcontents>
                     <Import-Package>*;resolution:=optional</Import-Package>

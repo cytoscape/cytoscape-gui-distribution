@@ -30,6 +30,7 @@
   -->
   <modules>
     <module>commonscli</module>
+    <module>commonsio</module>
     <module>freehep</module>
     <module>guava</module>
     <module>itext</module>
