@@ -525,7 +525,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>json</artifactId>
-									<version>3.7.2</version>
+									<version>3.7.3</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
