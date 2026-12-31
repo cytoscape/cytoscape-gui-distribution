@@ -70,14 +70,14 @@
     <bundle>mvn:org.glassfish.hk2/hk2-locator/3.0.6</bundle>
 
     <!-- Jackson (JSON for the resources and for Jersey) -->
-    <bundle>mvn:com.fasterxml.jackson.core/jackson-annotations/2.18.0</bundle>
-    <bundle>mvn:com.fasterxml.jackson.core/jackson-core/2.18.0</bundle>
-    <bundle>mvn:com.fasterxml.jackson.core/jackson-databind/2.18.0</bundle>
-    <bundle>mvn:org.yaml/snakeyaml/2.2</bundle>
-    <bundle>mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/2.18.0</bundle>
-    <bundle>mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-base/2.18.0</bundle>
-    <bundle>mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider/2.18.0</bundle>
-    <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jakarta-xmlbind-annotations/2.18.0</bundle>
+    <bundle>mvn:com.fasterxml.jackson.core/jackson-annotations/2.18.13</bundle>
+    <bundle>mvn:com.fasterxml.jackson.core/jackson-core/2.18.13</bundle>
+    <bundle>mvn:com.fasterxml.jackson.core/jackson-databind/2.18.13</bundle>
+    <bundle>mvn:org.yaml/snakeyaml/2.3</bundle>
+    <bundle>mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/2.18.13</bundle>
+    <bundle>mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-base/2.18.13</bundle>
+    <bundle>mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider/2.18.13</bundle>
+    <bundle>mvn:com.fasterxml.jackson.module/jackson-module-jakarta-xmlbind-annotations/2.18.13</bundle>
 
     <!-- Jersey -->
     <bundle>mvn:org.glassfish.jersey.core/jersey-common/3.1.10</bundle>
