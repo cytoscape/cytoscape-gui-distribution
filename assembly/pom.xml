@@ -591,13 +591,13 @@
 								<artifactItem>
 									<groupId>org.cytoscape.diffusion</groupId>
 									<artifactId>diffusion</artifactId>
-									<version>1.7.0</version>
+									<version>1.7.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
 									<groupId>org.cytoscape.copycatLayout</groupId>
 									<artifactId>copycatLayout</artifactId>
-									<version>1.4.0</version>
+									<version>1.4.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
