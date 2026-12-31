@@ -12,40 +12,23 @@
   <packaging>bundle</packaging>
   <name>Cytoscape Core Library: Guava (${project.artifactId})</name>
 
+  <!-- For core only. App Store apps that need Guava get 22.0 from third-party. -->
   <properties>
-    <library.version>22.0</library.version>
-    <library.app.version>${library.version}</library.app.version>
+    <library.version>33.8.0</library.version>
     <library.packages>com.google.*</library.packages>
-    <!-- Packages that apps still import: see core-libs/pom.xml -->
-    <library.app.packages>
-      com.google.common.base;
-      com.google.common.cache;
-      com.google.common.collect;
-      com.google.common.primitives;
-      com.google.common.reflect;
-      com.google.common.util.concurrent
-    </library.app.packages>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>22.0</version>
+      <version>33.8.0-jre</version>
+    </dependency>
+    <!-- Guava's futures and caches need this. Only direct dependencies are embedded. -->
+    <dependency>
+      <groupId>com.google.guava</groupId>
+      <artifactId>failureaccess</artifactId>
+      <version>1.0.3</version>
     </dependency>
   </dependencies>
-
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.felix</groupId>
-        <artifactId>maven-bundle-plugin</artifactId>
-        <configuration>
-          <instructions>
-            <_exportcontents>${app.visible.exports},${core.only.exports}</_exportcontents>
-          </instructions>
-        </configuration>
-      </plugin>
-    </plugins>
-  </build>
 </project>
