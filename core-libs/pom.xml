@@ -33,12 +33,12 @@
     <module>commonsio</module>
     <module>freehep</module>
     <module>guava</module>
-    <module>itext</module>
     <module>javahelp</module>
     <module>jfreechart</module>
     <module>json</module>
     <module>l2fprod</module>
     <module>opencsv</module>
+    <module>openpdf</module>
     <module>parallelcolt</module>
     <module>svgsalamander</module>
     <module>swingx</module>

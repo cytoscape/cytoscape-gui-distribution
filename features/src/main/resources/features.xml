@@ -109,7 +109,7 @@
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-commonsio/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-freehep/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-guava/${project.version}</bundle>
-    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-itext/${project.version}</bundle>
+    <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-openpdf/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-javahelp/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-jfreechart/${project.version}</bundle>
     <bundle start-level="103">mvn:org.cytoscape.distribution/core-lib-json/${project.version}</bundle>

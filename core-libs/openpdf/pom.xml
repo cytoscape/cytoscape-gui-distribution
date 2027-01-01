@@ -8,12 +8,12 @@
     <version>3.11.0-SNAPSHOT</version>
   </parent>
 
-  <artifactId>core-lib-itext</artifactId>
+  <artifactId>core-lib-openpdf</artifactId>
   <packaging>bundle</packaging>
-  <name>Cytoscape Core Library: iText (${project.artifactId})</name>
+  <name>Cytoscape Core Library: OpenPDF (${project.artifactId})</name>
 
   <properties>
-    <library.version>2.0.8</library.version>
+    <library.version>2.4.1</library.version>
     <library.packages>com.lowagie.*</library.packages>
     <!-- Packages that apps still import: see core-libs/pom.xml -->
     <library.app.packages>
@@ -24,9 +24,10 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.lowagie</groupId>
-      <artifactId>itext</artifactId>
-      <version>2.0.8</version>
+      <groupId>com.github.librepdf</groupId>
+      <artifactId>openpdf</artifactId>
+      <!-- The last line that keeps the com.lowagie packages; 3.0 renames them to org.openpdf -->
+      <version>2.4.1</version>
     </dependency>
   </dependencies>
 
