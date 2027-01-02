@@ -514,7 +514,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>biopax</artifactId>
-									<version>3.4.0</version>
+									<version>3.4.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
@@ -556,7 +556,7 @@
 								<artifactItem>
 									<groupId>org.cytoscape</groupId>
 									<artifactId>webservice-biomart-client</artifactId>
-									<version>3.4.0</version>
+									<version>3.4.1</version>
 									<type>jar</type>
 								</artifactItem>
 								<artifactItem>
